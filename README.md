@@ -25,12 +25,15 @@ uv run python train.py --cache /dev/shm/lim --out runs/s1 --seed 1   # writes ru
 ./eval.sh runs/s1/ckpt eval/s1   # ~30 min on 120 CPUs; RUNTIME=charliecloud where Docker is unavailable
 ```
 
+To evaluate without training, the three seeds are on [Hugging Face](https://huggingface.co/MilkClouds/libero-in-a-minute):
+`hf download MilkClouds/libero-in-a-minute --local-dir ckpt`, then `./eval.sh ckpt/seed1 eval/seed1`.
+
 ## Data and evaluation
 
 Two libraries keep the code this short.
 
 [**epishelf**](https://github.com/epishelf/epishelf) supplies LIBERO in eight files per suite instead of about 1,300,
-with every frame checked to decode. This is all of `prepare.py`'s data code:
+with every frame checked to decode. This is all the data code:
 
 ```python
 release = epishelf.release("libero/epishelf")
@@ -39,8 +42,8 @@ suites = release.select(["spatial", "object", "goal", "10"], root=root)
 dataset = (suites["spatial"] | suites["object"] | suites["goal"] | suites["10"]).dataset()
 ```
 
-[**vla-eval**](https://github.com/allenai/vla-evaluation-harness) scores the policy: `serve.py` wraps the checkpoint
-as a model server, and `eval.sh` runs the standard protocol in parallel shards, 2,000 episodes in about 30 minutes on
+[**vla-eval**](https://github.com/allenai/vla-evaluation-harness) scores the policy: a small model server wraps the
+checkpoint, and the standard protocol runs in parallel shards, 2,000 episodes in about 30 minutes on
 120 CPUs.
 
 ## How
@@ -92,7 +95,7 @@ actions falls far short:
 |---|---:|---:|
 | ALT, as in the paper (contrastive ResNet-18 + state) | 56.5 | 22.2 |
 | Frozen ResNet-18 + state, no training | 73.65 | 47.4 |
-| `train.py` | 95.2 | 90.5 |
+| This policy | 95.2 | 90.5 |
 
 ## Records
 
