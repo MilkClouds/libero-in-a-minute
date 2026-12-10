@@ -11,8 +11,8 @@ A 23M-parameter policy that solves **95 %** of [LIBERO](https://libero-project.g
 
 Times for the other policies are the robot pretraining their papers report, before LIBERO fine-tuning.
 
-A baseline that trains faster than a LIBERO evaluation runs. **Faster entries are welcome** as pull requests: see
-[Rules](#rules).
+Training now takes less time than evaluating the policy, which makes it a cheap baseline for new methods.
+**Faster entries are welcome** as pull requests: see [Rules](#rules).
 
 ## Quickstart
 
