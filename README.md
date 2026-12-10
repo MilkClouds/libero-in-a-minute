@@ -106,6 +106,8 @@ with torch 2.11 (CUDA 13.0) on an 80 GB H100 SXM; the first run in a fresh envir
 - [cifar10-airbench](https://github.com/KellerJordan/cifar10-airbench) and [modded-nanogpt](https://github.com/KellerJordan/modded-nanogpt): Muon, batched Newton–Schulz, momentum warmup and the record format.
 - [What Are We Actually Benchmarking in Robot Manipulation?](https://arxiv.org/abs/2606.04233): audits what robot
   benchmarks measure; its LIBERO probe is a DINOv2 + MLP policy like this one.
+- [vla0-trl](https://github.com/MilkClouds/vla0-trl): the same author's earlier LIBERO codebase, Qwen2.5-VL-3B with actions
+  as text: about 1,200 lines and 92.2 % after 18 hours on eight H100s.
 
 ## Citation
 
