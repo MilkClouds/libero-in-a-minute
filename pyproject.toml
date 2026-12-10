@@ -1,0 +1,35 @@
+[project]
+name = "libero-in-a-minute"
+version = "0.1.0"
+description = "A LIBERO policy trained in under a minute on one H100"
+requires-python = ">=3.12,<3.13"
+license = "Apache-2.0"
+dependencies = [
+    "epishelf==0.3.4",
+    "numpy==2.5.5",
+    "opencv-python-headless==5.1.0.95",
+    "tokenizers==0.23.3",
+    "torch==2.11.0",
+    "torchvision==0.26.0",
+    "transformers==5.17.0",
+    "vla-eval==0.10.0",
+]
+
+[dependency-groups]
+dev = ["ruff"]
+
+[tool.uv]
+package = false
+exclude-newer = "2026-12-09T06:00:00Z"
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu130" }
+torchvision = { index = "pytorch-cu130" }
+
+[tool.ruff]
+line-length = 119

@@ -1,0 +1,6 @@
+rollouts: 2458 s, shards failed: 0
+spatial: 94.4%  episodes 500 / 500
+object: 98.8%  episodes 500 / 500
+goal: 95.6%  episodes 500 / 500
+10: 88.2%  episodes 500 / 500
+EVAL_DONE

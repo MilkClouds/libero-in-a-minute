@@ -1,0 +1,42 @@
+{
+ "benchmark": "libero",
+ "chunk": 15,
+ "steps": 1000,
+ "batch": 256,
+ "warmup": 50,
+ "decay_frac": 0.5,
+ "min_lr_ratio": 0.01,
+ "lr_head": 0.001,
+ "lr_vision": 0.0001,
+ "betas": [
+  0.95,
+  0.999
+ ],
+ "weight_decay": 1e-06,
+ "model": "lean",
+ "cnn_widths": [
+  32,
+  64,
+  128,
+  256
+ ],
+ "cnn_blocks": 2,
+ "cnn_keypoints": 64,
+ "dino": "facebook/dinov2-small",
+ "head_hidden": 512,
+ "text_model": "ibm-granite/granite-embedding-30m-english",
+ "no_augment": false,
+ "compile": true,
+ "optimizer": "muon_batched",
+ "train_size": 0,
+ "full_size_from": 1.0,
+ "ema": 0.99,
+ "long_weight": 2.0,
+ "muon_momentum_warmup": 300,
+ "compile_mode": null,
+ "ns_steps": 5,
+ "profile": 0,
+ "frame_stride": 3,
+ "log_every": 250,
+ "seed": 3
+}
