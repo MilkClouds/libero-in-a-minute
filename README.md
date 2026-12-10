@@ -9,9 +9,6 @@ A 23M-parameter policy that solves **95 %** of [LIBERO](https://libero-project.g
 
 <img src="img/hero.png" alt="(a) LIBERO success against GPU time for robotics training, circle area by parameters: ours (23M) 95.2 % in 50 H100-seconds; UniVLA (7B) 95.2 % in 40 A100-days; SpatialVLA (3.5B) 78.1 % and OpenVLA (7B) 76.5 % in about two A100-years. (b) The record run: 10.6 s of start-up, 7 s of compilation, then the training loss falls from 1.0 to 0.21 by the checkpoint at 49 s.">
 
-GPU time spent training on robot data. The other policies' times leave out their LIBERO fine-tuning, so they
-understate the real cost.
-
 Training now takes less time than evaluating the policy, which makes it a cheap baseline for new methods.
 **Faster entries are welcome** as pull requests: see [Rules](#rules).
 
