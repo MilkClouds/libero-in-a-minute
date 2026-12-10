@@ -58,14 +58,14 @@ instruction and the 8-d robot state feed an MLP that regresses the next 15 actio
 | 2,500 steps | 95.8 | 2 min 16 s |
 | [Muon](https://kellerjordan.github.io/posts/muon/) on hidden matrices, 1,250 steps, warmup 50 | 95.7 | 1 min 30 s |
 | Batched Newton–Schulz, momentum warmup, EMA, 50 % final decay, 1,000 steps | 96.7 | 59 s |
-| Every 3rd frame only | 95.85 | 52 s |
+| Images of every 3rd frame only (actions stay at full rate) | 95.85 | 52 s |
 | Long-suite samples doubled; data staged in `/dev/shm` | **95.2** | **50 s** |
 
 Rows above the last are single seeds; one run's mean moves by about 1.5 points between seeds.
 
 ## Rules
 
-- One H100; LIBERO's four suites as epishelf's `libero/epishelf` holds them (no-op steps removed), 1,692
+- One H100; LIBERO's four suites as epishelf's [`libero/epishelf`](https://huggingface.co/datasets/epishelf/libero-brcd) holds them (no-op steps removed), 1,692
   demonstrations.
 - Preparation (download, decode, subsample) is untimed and independent of the policy.
 - Time: process start to checkpoint on disk, compilation included; median of three runs.
